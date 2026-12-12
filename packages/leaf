@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# https://github.com/RivoLink/leaf
+
+if command -v leaf &> /dev/null; then
+  leaf --update
+else
+  curl -fsSL https://raw.githubusercontent.com/RivoLink/leaf/main/scripts/install.sh | sh
+fi
+
+leaf --auto-complete fish
