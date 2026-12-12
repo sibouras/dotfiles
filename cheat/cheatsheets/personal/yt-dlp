@@ -7,6 +7,9 @@ yt-dlp -S 'res:1080,hdr:SDR,proto' --merge-output-format mp4 --remux-video mp4 U
 # Download youtube video with thumbnail, metadata, subs and sponsorblock
 yt-dlp -S 'res:1080,hdr:SDR,proto' --merge-output-format mp4 --remux-video mp4 --embed-thumbnail --embed-metadata --embed-subs --sponsorblock-remove default URL_here
 
+# Download youtube video with thumbnail, metadata, subs, sponsorblock and multi audio streams
+yt-dlp -f 'bv+ba[format_id*=drc]+ba/bv+ba/b' -S 'res:1080,hdr:SDR,proto' --audio-multistreams --merge-output-format mp4 --remux-video mp4 --embed-thumbnail --embed-metadata --embed-subs --sponsorblock-remove default URL_here
+
 # tip: add bit rate metadata to opus audio in mp4/mkv container
 mkvpropedit --add-track-statistics-tags video.mk4
 
