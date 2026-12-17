@@ -17,3 +17,6 @@ git:
       name: default
   allBranchesLogCmds:
     - git log --graph --color=always --graph --pretty=tformat:"%C(auto)%h%C(auto)%d%Creset %s %C(dim white)(%cd)%Creset" --date=relative
+update:
+  method: never
+  days: 0
