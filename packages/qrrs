@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# https://github.com/cureforpain/qrrs
+
+dra download -i -s "qrrs-x86_64-unknown-linux-gnu.tar.gz" -o ~/.local/bin/qrrs cureforpain/qrrs
+
+qrrs --generate-completions bash > "$HOME"/.local/share/bash-completion/completions/qrrs
+qrrs --generate-completions zsh > "$HOME/.local/share/zsh-completion/_qrrs"
+qrrs --generate-completions fish > "$HOME/.config/fish/completions/qrrs.fish"

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+# https://github.com/localsend/localsend
+
+sudo dra download -i -s "LocalSend-{tag}-linux-x86-64.rpm" localsend/localsend
+dra download -i -s "LocalSend-CLI-{tag}-linux-x86-64.tar.gz" -o ~/.local/bin/localsend localsend/localsend
