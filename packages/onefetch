@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# https://github.com/o2sh/onefetch
+
+dra download -i -s "onefetch-linux.tar.gz" -o ~/.local/bin/onefetch o2sh/onefetch
+
+onefetch --generate bash > ~/.local/share/bash-completion/completions/onefetch
+onefetch --generate zsh > ~/.local/share/zsh-completion/_onefetch
+onefetch --generate fish > ~/.config/fish/completions/onefetch.fish

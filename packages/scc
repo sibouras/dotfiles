@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# https://github.com/boyter/scc
+
+dra download -i -s "scc_Linux_x86_64.tar.gz" -o ~/.local/bin/scc boyter/scc
+
+scc completion bash > ~/.local/share/bash-completion/completions/scc
+scc completion zsh > ~/.local/share/zsh-completion/_scc
+scc completion fish > ~/.config/fish/completions/scc.fish
