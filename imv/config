@@ -1,0 +1,4 @@
+[options]
+overlay_font = Monospace:16
+# show the filename with its two parent directories(with parameter expansion)
+overlay_text = [${imv_current_index}/${imv_file_count}] [${imv_width}x${imv_height}] [${imv_scale}%] $(echo "${imv_current_file#"${imv_current_file%/*/*/*}/"}") [${imv_scaling_mode}]
