@@ -1,0 +1,3 @@
+# https://github.com/folke/tokyonight.nvim/issues/23#issuecomment-1636639722
+# bat cache --build
+--theme="tokyonight_night"

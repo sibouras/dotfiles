@@ -27,7 +27,6 @@ set -gx COLORTERM truecolor
 # set -gx TERM 'xterm-256color'
 set -gx MOOR '--no-statusbar --style=github-dark --terminal-fg'
 set -gx PAGER 'moor --no-linenumbers -quit-if-one-screen'
-set -gx BAT_THEME base16
 # set -gx TAILSPIN_PAGER 'moor --follow [FILE]'
 set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'" # bat as manpager
 set -gx MANROFFOPT -c
