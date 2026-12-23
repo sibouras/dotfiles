@@ -12,7 +12,8 @@
   diffFilter = delta --color-only
 
 [delta]
-  navigate = true    # use n and N to move between diff sections
+  navigate = true # use n and N to move between diff sections
+  syntax-theme = tokyonight_night # custom bat theme
 
 [merge]
   conflictStyle = zdiff3
