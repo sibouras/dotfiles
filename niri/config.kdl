@@ -106,9 +106,8 @@ output "eDP-1" {
     // outputs are sized in logical, or scaled, pixels.
     // For example, a 3840×2160 output with scale 2.0 will have a logical size of 1920×1080,
     // so to put another output directly adjacent to it on the right, set its x to 1920.
-    // If the position is unset or results in an overlap, the output is instead placed
-    // automatically.
-    position x=1280 y=0
+    // If the position is unset or results in an overlap, the output is instead placed automatically.
+    position x=0 y=0
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -298,7 +297,10 @@ prefer-no-csd
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+// screenshot-path "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H:%M:%S.png"
+
+// Avoid writing screenshots to disk since they get piped into satty.
+screenshot-path null
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -626,9 +628,11 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    Print hotkey-overlay-title="Screenshot (region)" { spawn "screenshot" "region"; }
+    Alt+Print hotkey-overlay-title="Screenshot (window)" { spawn "screenshot" "window"; }
+    Ctrl+Print hotkey-overlay-title="Screenshot (monitor: focused)" { spawn "screenshot" "monitor-focused"; }
+    Ctrl+Shift+Print hotkey-overlay-title="Screenshot (monitor: all)" { spawn "screenshot" "monitor-all"; }
+    Ctrl+Alt+w hotkey-overlay-title="Screenshot (pin)" { spawn "screenshot" "pin"; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here

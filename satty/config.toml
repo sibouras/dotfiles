@@ -1,0 +1,13 @@
+# https://satty-org.github.io/Satty/usage/config/#example-config
+[general]
+# resize initially
+resize = { mode = "size", width = 1280, height = 720 }
+
+# try to have the window float. This may depend on the compositor.
+floating-hack = true
+
+# Configure the command to be called on copy, for example `wl-copy`
+copy-command = "wl-copy --type image/png"
+
+# Filename to use for saving action. Might contain format specifiers: https://docs.rs/chrono/latest/chrono/format/strftime/index.html
+output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H:%M:%S.png"

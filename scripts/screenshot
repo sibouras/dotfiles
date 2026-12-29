@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Take a screenshot in different ways using grim, slurp, satty, imv, and niri.
+
+set -euo pipefail
+
+mode="${1:-region}"
+
+edit_with_satty() {
+  satty --filename -
+}
+
+# Exit early if the region is cancelled (useful for measuring your screen).
+if [[ "$mode" == "region" || "$mode" == "pin" ]]; then
+  geometry="$(slurp -d)" || exit
+fi
+
+if [[ "$mode" == "pin" ]]; then
+  dimensions="${geometry##*' '}" # "40,50 10x20" becomes "10x20" (strip up to last space)
+  IFS='x' read -r w h <<< "$dimensions"
+  grim -g "$geometry" - | imv -W "$w" -H "$h" -
+elif [[ "$mode" == "region" ]]; then
+  grim -g "$geometry" - | edit_with_satty
+elif [[ "$mode" == "window" ]]; then
+  niri msg action screenshot-window
+  sleep 0.5
+  wl-paste --type image/png | edit_with_satty
+elif [[ "$mode" == "monitor-focused" ]]; then
+  grim -o "$(niri msg --json focused-output | jq --raw-output .name)" - | edit_with_satty
+elif [[ "$mode" == "monitor-all" ]]; then
+  grim - | edit_with_satty
+else
+  echo "'$mode' is not a supported, aborting!" >&2
+  exit 1
+fi
