@@ -13,7 +13,7 @@ fi
 
 # extract a tarball while removing the top-level directory from the extracted file paths.
 TMP_DIR=$(mktemp --directory)
-cd $TMP_DIR
+cd "$TMP_DIR"
 curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.tar.gz -o "$TMP_DIR/yt-dlp.tar.gz"
 tar --strip-components=1 -xf "yt-dlp.tar.gz" "yt-dlp/yt-dlp" "yt-dlp/yt-dlp.1" "yt-dlp/completions/"
 # completions
