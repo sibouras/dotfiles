@@ -113,12 +113,11 @@ button:hover {
 }
 
 #clock {
-    background-color: #64727D;
+    background-color: #3f5a5a;
 }
 
 #battery {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: #3f5a5a;
 }
 
 #battery.charging, #battery.plugged {
@@ -154,8 +153,7 @@ button:hover {
 }
 
 #power-profiles-daemon.balanced {
-    background-color: #2980b9;
-    color: #ffffff;
+    background-color: #3f5a5a;
 }
 
 #power-profiles-daemon.power-saver {
@@ -168,12 +166,11 @@ label:focus {
 }
 
 #cpu {
-    background-color: #2ecc71;
-    color: #000000;
+    background-color: #3f5a5a;
 }
 
 #memory {
-    background-color: #9b59b6;
+    background-color: #3f5a5a;
 }
 
 #disk {
@@ -193,8 +190,7 @@ label:focus {
 }
 
 #pulseaudio {
-    background-color: #f1c40f;
-    color: #000000;
+    background-color: #3f5a5a;
 }
 
 #pulseaudio.muted {
@@ -234,7 +230,7 @@ label:focus {
 }
 
 #tray {
-    background-color: #2980b9;
+    background-color: #3f5a5a;
 }
 
 #tray > .passive {

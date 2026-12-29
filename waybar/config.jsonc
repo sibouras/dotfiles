@@ -20,7 +20,7 @@
     "temperature",
     "backlight",
     // "niri/language",
-    // "battery",
+    "battery",
     "clock",
     "tray"
   ],
