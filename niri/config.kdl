@@ -337,6 +337,13 @@ window-rule {
     default-column-width {}
 }
 
+window-rule {
+    match app-id=r#"^imv$"#
+    match app-id=r#"^zenity$"#
+    match app-id=r#"^lxqt-policykit-agent$"#
+    open-floating true
+}
+
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
     // This app-id regular expression will work for both:
