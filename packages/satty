@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# https://github.com/Satty-org/Satty
+
+set -eu
+
+TMP_DIR=$(mktemp --directory)
+dra download -s "satty-x86_64-unknown-linux-gnu.tar.gz" -o "$TMP_DIR/satty.tar.gz" Satty-org/Satty
+tar -xf "$TMP_DIR/satty.tar.gz" --directory="$TMP_DIR"
+# binary
+cp "$TMP_DIR/satty" ~/.local/bin/
+
+# completions
+cp "$TMP_DIR/completions/satty.bash" ~/.local/share/bash-completion/completions/satty
+cp "$TMP_DIR/completions/_satty" ~/.local/share/zsh-completion/
+cp "$TMP_DIR/completions/satty.fish" ~/.config/fish/completions/
+
+# man page
+mkdir -p ~/.local/share/man/man1
+cp "$TMP_DIR/man/satty.1" ~/.local/share/man/man1/
+
+# .desktop
+mkdir -p ~/.local/share/applications
+cp "$TMP_DIR/satty.desktop" ~/.local/share/applications/
+mkdir -p ~/.local/share/icons/hicolor/scalable/apps
+cp "$TMP_DIR/assets/satty.svg" ~/.local/share/icons/hicolor/scalable/apps/
+
+rm -r "$TMP_DIR"

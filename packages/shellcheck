@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# https://github.com/koalaman/shellcheck
+
+set -eu
+
+TMP_DIR=$(mktemp --directory)
+dra download -s "shellcheck-v{tag}.linux.x86_64.tar.gz" -o "$TMP_DIR/shellcheck.tar.gz" koalaman/shellcheck
+# extract a tarball while removing the top-level directory from the extracted file paths.
+tar -xf "$TMP_DIR/shellcheck.tar.gz" --directory="$TMP_DIR" --strip-components=1
+# binary
+cp "$TMP_DIR/shellcheck" ~/.local/bin/
+# man page
+mkdir -p ~/.local/share/man/man1
+cp "$TMP_DIR/shellcheck.1" ~/.local/share/man/man1/
+rm -r "$TMP_DIR"

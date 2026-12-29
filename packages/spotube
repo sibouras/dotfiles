@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+# https://github.com/team-spotube/spotube
+
+curl -L https://github.com/team-spotube/spotube/releases/latest/download/Spotube-linux-x86_64.rpm -o /tmp/spotube.rpm
+sudo dnf install /tmp/spotube.rpm
+rm /tmp/spotube.rpm
